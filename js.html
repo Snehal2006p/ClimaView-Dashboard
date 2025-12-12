@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    * {
+      margin: 0%;
+      padding: 0%;
+    }
+
+    .main {
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .header-container {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      height: 100px;
+      background-color: rgb(2, 2, 41);
+    }
+
+    .logo h1 {
+      color: white;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+    }
+
+    .menus nav ul {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    .menus nav ul li:hover {
+      background-color: rgba(245, 245, 245, 0.371);
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .menus nav ul li a:hover {
+      color: white;
+    }
+
+    .menus nav ul li {
+      list-style: none;
+      border: 1px solid #111;
+      border-radius: 30px;
+      padding: 8px 12px;
+      background-color: rgb(249, 213, 69);
+    }
+
+    .menus nav ul li a {
+      font-weight: 300;
+      font-size: 23px;
+      text-decoration: none;
+      color: black;
+      font-family: "Nunito", sans-serif;
+    }
+
+    #Home {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .vd video {
+      width: 100%;
+      height: 100%;
+    }
+
+    .home-container {
+      position: absolute;
+      top: 25%;
+      left: 0%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      color: white;
+      text-align: center;
+    }
+
+    .home-container h1 {
+      font-size: 50px;
+      text-align: center;
+      margin-bottom: 40px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .home-container h1:hover {
+      transition: all 2s ease-in-out;
+      transform: scale(1.12);
+      color: rgb(152, 244, 239);
+    }
+
+    .home-container span {
+      color: #111;
+      font-size: 45px;
+      text-align: center;
+      border: 2px solid #0f0f0f;
+      padding: 5px 30px;
+      background-color: rgb(249, 223, 119);
+      font-family: "Nunito", sans-serif;
+    }
+
+    .home-container span:hover {
+      transition: all 1s ease-in-out;
+      transform: scale(1.2);
+      background-color: rgb(177, 249, 119);
+    }
+
+    .home-container button {
+      padding: 30px 30px;
+      background-color: rgb(163, 219, 240);
+      border-radius: 60%;
+      border: none;
+      color: #000000;
+      font-size: 40px;
+    }
+
+    .home-container button:hover {
+      transition: all 1s ease-in-out;
+      transform: scale(1.2);
+    }
+
+    #Weather {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .weather-img img {
+      width: 100%;
+      height: 100vh;
+    }
+
+    .overlay {
+      position: absolute;
+      left: 0%;
+      top: 0%;
+      width: 100%;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 2fr 6fr;
+      position: absolute;
+      top: 0%;
+      left: 0%;
+    }
+
+    .weather-input {
+      width: 100%;
+      height: 97vh;
+      background-color: rgba(107, 107, 225, 0.1);
+      border: 1px solid rgb(2, 2, 75);
+      padding: 10px 20px;
+      font-size: 22px;
+      color: #eeeded;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 20px 15px;
+    }
+
+    .input-group input {
+      background-color: #f8f8f8;
+      text-transform: capitalize;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 6px;
+      width: 100%;
+      border: none;
+    }
+
+    .input-group .converter {
+      position: absolute;
+      right: 45px;
+      border: none;
+      outline: none;
+      font-size: 18px;
+    }
+
+    .input-group i {
+      position: absolute;
+      right: 15px;
+      color: #909090;
+      font-size: 22px;
+    }
+
+    .temperature {
+      margin-bottom: 10px;
+    }
+
+    .feelslike {
+      margin-bottom: 10px;
+    }
+
+    .description {
+      margin-bottom: 10px;
+    }
+
+    .city {
+      margin-top: 10px;
+    }
+
+    .weather-output {
+      position: absolute;
+      top: 0%;
+      left: 0%;
+      width: 100%;
+      margin-left: 32%;
+      padding: 20px;
+    }
+
+    .highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .highlight div {
+      height: 200px;
+      width: 330px;
+      display: grid;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: rgba(0, 170, 255, 0.382);
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .weather-output .highlight h3 {
+      font-size: 25px;
+      text-transform: uppercase;
+      border: 2px solid #111;
+      border-radius: 30px;
+      padding: 6px;
+      background-color: #8a8b8994;
+      font-family: "Nunito", sans-serif;
+    }
+
+    .weather-output .highlight h1 {
+      font-size: 42px;
+      font-weight: 500;
+    }
+
+    .weather-output .highlight i {
+      font-size: 40px;
+      color: #111;
+    }
+
+    .sun p #SRValue {
+      font-size: 27px;
+      font-weight: 500;
+    }
+
+    .sun p #SSValue {
+      font-size: 27px;
+      font-weight: 500;
+    }
+
+    .sun span {
+      display: flex;
+      align-items: start;
+      gap: 4px;
+    }
+
+    .humidity:hover {
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .wind:hover {
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .sun:hover {
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .pressure:hover {
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .sea_level:hover {
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .clouds:hover {
+      transition: 0.5s;
+      transform: scale(1.1);
+    }
+
+    .humidity {
+      background-image: url(asset/images/humidity1.gif);
+      background-size: cover;
+      color: #f8f8f8;
+      border: 1px solid #eeeded;
+      border-radius: 30px;
+    }
+
+    .wind {
+      color: #f8f8f8;
+      background-image: url(asset/images/wind10.webp);
+      background-size: cover;
+      border: 1px solid #eeeded;
+      border-radius: 30px;
+    }
+
+    .sun {
+      color: #f8f8f8;
+      background-image: url(asset/images/sunrise.gif);
+      background-size: cover;
+      border: 1px solid #eeeded;
+      border-radius: 30px;
+    }
+
+    .clouds {
+      color: #f8f8f8;
+      background-image: url(asset/images/wind1.gif);
+      background-size: cover;
+      border: 1px solid #eeeded;
+      border-radius: 30px;
+    }
+
+    .sea_level {
+      color: #f8f8f8;
+      background-image: url(asset/images/sea.gif);
+      background-size: cover;
+      border: 1px solid #eeeded;
+      border-radius: 30px;
+    }
+
+    .pressure {
+      color: #f8f8f8;
+      background-image: url(asset/images/pressure2.gif);
+      background-size: cover;
+      border: 1px solid #eeeded;
+      border-radius: 30px;
+    }
+
+    .weather-icons {
+      background-position: 50% !important;
+      background-repeat: no-repeat !important;
+      background-size: contain;
+      display: block;
+      height: 25%;
+      margin: 20px auto;
+    }
+
+    .weather-output h2 {
+      margin-bottom: 30px;
+      margin-top: 13px;
+      font-size: 50px;
+      color: rgba(213, 180, 213, 0.886);
+      text-transform: uppercase;
+      font-weight: 400;
+      word-spacing: 12px;
+      animation: move 3s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes move {
+      0% {
+        transform: translate(0);
+      }
+
+      50% {
+        transform: translateX(400px);
+      }
+
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    #About {
+      background-color: rgb(1, 1, 71);
+      color: white;
+      width: 100%;
+      height: 100%;
+    }
+
+    #About h1 {
+      font-size: 50px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    #About h1:hover {
+      transform: scale(1.2);
+      color: rgb(143, 222, 194);
+    }
+
+    .season {
+      padding: 20px 30px;
+      display: grid;
+      gap: 30px;
+      grid-template-columns: 1fr 1fr 1fr;
+      text-align: center;
+    }
+
+    .season img {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+    }
+
+    .season h2 {
+      font-size: 35px;
+      font-family: "Nunito", sans-serif;
+      color: rgba(216, 170, 216, 0.886);
+      text-decoration: underline;
+    }
+    .season h2:hover {
+      transform: scale(1.2);
+      color: rgb(143, 200, 222);
+    }
+    .season h3 {
+      font-size: 22px;
+      font-family: "Nunito", sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .season #season-img {
+      width: 100%;
+      height: auto;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .season #season-img1 {
+      width: 100%;
+      height: auto;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .season #season-img2 {
+      width: 100%;
+      height: auto;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .season-container h4 {
+      font-size: 25px;
+      margin-bottom: 10px;
+      font-family: "Exo 2", sans-serif;
+      color: rgb(225, 176, 52);
+    }
+
+    .season-container p {
+      text-align: start;
+      margin-bottom: 2px;
+      color: #b4b4b4;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .season-container span {
+      font-size: 20px;
+      text-decoration: underline;
+      color: plum;
+    }
+
+    .season-container img {
+      width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+      border-radius: 20px;
+    }
+    .rainy {
+      padding: 40px 40px;
+    }
+    .summer {
+      padding: 40px 40px;
+    }
+    .winter {
+      padding: 40px 40px;
+    }
+
+    .country {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .country-info h1 {
+      font-size: 20px;
+    }
+
+    .country-info h2 {
+      font-size: 30px;
+      color: goldenrod;
+    }
+
+    .country img {
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+    }
+
+    .country img:hover {
+      transition: all 5s ease-in-out;
+      transform: scale(0.5);
+    }
+
+    .country-info p {
+      color: #b4b4b4;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .top-act {
+      margin-bottom: 40px;
+      margin-top: 40px;
+      background: radial-gradient(
+        circle,
+        rgb(5, 69, 69),
+        rgb(4, 76, 87),
+        rgb(16, 3, 68)
+      );
+    }
+
+    .top-act h1 {
+      font-size: 50px;
+      text-align: center;
+      margin-bottom: 10px;
+      font-family: "Poppins", sans-serif;
+      color: #f8f8f8;
+      font-weight: 400;
+      word-spacing: 12px;
+      animation: move1 3s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes move1 {
+      0% {
+        transform: translate(0);
+      }
+
+      50% {
+        transform: translateY(40px) scale(2);
+      }
+
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    .contact {
+      position: relative;
+    }
+
+    .overlay1 {
+      position: absolute;
+      top: 0%;
+      left: 0%;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 2, 43, 0.5);
+    }
+
+    .contact-image img {
+      width: 100%;
+      height: 100%;
+    }
+    .contact-container {
+      position: absolute;
+      top: 0%;
+      left: 0%;
+      width: 100%;
+      padding: 120px 80px;
+      background-color: rgb(216, 214, 214);
+    }
+    .contact-container h1 {
+      font-size: 60px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 40px;
+      color: rgb(33, 24, 140);
+      word-spacing: 6px;
+    }
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      font-size: 20px;
+    }
+    .contact-info h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    .contact-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      position: absolute;
+      top: 45%;
+      left: 0%;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 40px;
+    }
+    .contact-main .message h1 {
+      font-size: 60px;
+      margin-bottom: 25px;
+      text-decoration: underline;
+    }
+    .contact-main .message h1:hover {
+      transform: scale(1.2);
+    }
+    .contact-main .message p {
+      font-size: 30px;
+      color: whitesmoke;
+    }
+    .form {
+      background-color: transparent;
+    }
+
+    input {
+      margin-bottom: 10px;
+      padding: 10px 25px;
+    }
+
+    label {
+      font-size: 30px;
+      text-align: start;
+      color: rgb(224, 174, 45);
+    }
+
+    legend {
+      margin-bottom: 2%;
+      font-weight: bold;
+      font-size: 40px;
+      text-decoration: underline;
+      background-color: rgb(224, 174, 45);
+      text-align: center;
+    }
+
+    .button input {
+      padding: 5px;
+      background-color: rgb(224, 174, 45);
+      font-size: 25px;
+    }
+
+    .button {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .footer {
+      background-color: rgb(1, 1, 71);
+      color: white;
+      padding: 100px 100px;
+      margin-top: 40px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: start;
+    }
+
+    .footer-logo img {
+      height: 150px;
+      width: auto;
+    }
+
+    .footer-contact ul li {
+      list-style: none;
+      margin-bottom: 15px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .footer-contact ul li a {
+      color: rgb(186, 244, 248);
+      font-size: 22px;
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-main h4 {
+      color: bisque;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    .footer-nav {
+      text-align: center;
+    }
+    .footer-nav ul li {
+      list-style: none;
+      margin-bottom: 10px;
+      margin-top: 10px;
+    }
+
+    .footer-nav ul li a {
+      color: rgb(186, 244, 248);
+      font-size: 22px;
+    }
+
+    .footer-nav h4 {
+      margin-bottom: 10px;
+      text-decoration: underline;
+      font-size: 25px;
+    }
+
+    .footer-contact h4 {
+      text-align: center;
+      margin-bottom: 10px;
+      text-decoration: underline;
+      font-size: 25px;
+    }
+
+    .footer-bottom {
+      color: rgb(255, 252, 252);
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 10px;
+      margin-top: 10px;
+      border-top: solid #fff;
+    }
+
+    @media (max-width: 520px) {
+      .header-container {
+        display: grid;
+        grid-template-columns: 2fr;
+      }
+      .logo h1 {
+        font-size: 30px;
+      }
+      .logo {
+        justify-content: start;
+      }
+      .menus nav ul {
+        gap: 10px;
+      }
+      .menus nav ul li {
+        padding: 5px 6px;
+      }
+      .home-container {
+        top: 15%;
+      }
+      .home-container h1 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+      .home-container span {
+        font-size: 15px;
+      }
+      .home-container button {
+        padding: 10px 10px;
+        font-size: 18px;
+      }
+      .container {
+        display: grid;
+        grid-template-columns: 2fr;
+      }
+      .weather-output {
+        margin-left: 0%;
+        padding-top: 250px;
+      }
+      .weather-input {
+        width: 100%;
+        height: 50vh;
+      }
+      .highlight {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .highlight div {
+        height: 150px;
+        width: 160px;
+      }
+      .temperature {
+        margin-bottom: 2px;
+      }
+
+      .feelslike {
+        margin-bottom: 2px;
+      }
+
+      .description {
+        margin-bottom: 2px;
+      }
+
+      .city {
+        margin-top: 2px;
+      }
+      .weather-output .highlight h3 {
+        font-size: 15px;
+      }
+      .weather-output .highlight h1 {
+        font-size: 20px;
+        font-weight: 200;
+      }
+      .sun p #SRValue {
+        font-size: 30px;
+        font-weight: 200;
+      }
+      .sun p #SSValue {
+        font-size: 22px;
+        font-weight: 200;
+      }
+      .weather-output h2 {
+        margin-bottom: 20px;
+        margin-top: 13px;
+        font-size: 30px;
+      }
+      .season {
+        grid-template-columns: 1fr;
+      }
+      .country {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .top-act h1 {
+        font-size: 22px;
+      }
+      .contact-container {
+        display: none;
+      }
+      .contact-main {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        top: 0%;
+      }
+      .contact-info h2 {
+        font-size: 10px;
+        margin-bottom: 10px;
+      }
+       input {
+      margin-bottom: 5px;
+      padding: 5px 10px;
+    }
+      .contact-info {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-content: center;
+        align-items: center;
+      }
+      .contact-main .message h1 {
+        font-size: 20px;
+        margin-bottom: 2px;
+      }
+      .contact-container h1 {
+        margin-bottom: 5px;
+      }
+      .contact-main .message p {
+        font-size: 12px;
+        color: whitesmoke;
+      }
+      .form {
+        box-sizing: border-box;
+        padding: 10px 20px;
+      }
+      input {
+        margin-bottom: 10px;
+        padding: 15px 10px;
+      }
+      label {
+        font-size: 15px;
+      }
+      .footer {
+        padding: 50px 50px;
+      }
+      .footer-container {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .footer-nav {
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+      .footer-contact {
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+
+  <body>
+    <div class="main">
+      <header>
+        <div class="header-container">
+          <div class="logo">
+            <img src="asset/images/js_logo.png" alt="" />
+            <h1>Weather2Travel</h1>
+          </div>
+          <div class="menus">
+            <nav>
+              <ul>
+                <li><a href="#Home">Home</a></li>
+                <li><a href="#Weather">Weather</a></li>
+                <li><a href="#About">About</a></li>
+                <li><a href="#ContactUs">Contact Us</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </header>
+      <section id="Home">
+        <div class="vd">
+          <video
+            src="asset/videos/earth.webm"
+            controls
+            loop
+            autoplay
+            muted
+          ></video>
+        </div>
+        <div class="home-container">
+          <h1>
+            "Chase the Sun or Embrace the Snow — Travel Where <br />the Weather
+            Takes You!"
+          </h1>
+          <span>check for weather</span> <br />
+          <button>
+            <a href="#Weather"><i class="fa-solid fa-arrow-down"></i></a>
+          </button>
+        </div>
+      </section>
+      <section id="Weather">
+        <div class="weather-img">
+          <img src="asset/images/weather-one.jpg" alt="" />
+        </div>
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="weather-input">
+            <div class="input-group">
+              <input
+                type="text"
+                name=""
+                id="userlocation"
+                placeholder="Search for places..."
+              />
+              <select class="converter" id="converter">
+                <option value="°C">°C</option>
+                <option value="°F">°F</option>
+              </select>
+              <i
+                class="fa-solid fa-magnifying-glass"
+                onclick="Finduserlocation()"
+              ></i>
+            </div>
+            <div class="weather-icons"></div>
+            <h2 class="temperature"></h2>
+            <div class="feelslike"></div>
+            <div class="description"></div>
+            <hr />
+            <div class="city"></div>
+          </div>
+          <div class="weather-output">
+            <div class="heading">
+              <h2>Today's Weather</h2>
+              <div class="highlight">
+                <div class="humidity">
+                  <h3>humidity</h3>
+                  <i class="fa-solid fa-water"></i>
+                  <h1 id="HValue"></h1>
+                </div>
+                <div class="wind">
+                  <h3>Wind Speed</h3>
+                  <i class="fa-solid fa-wind"></i>
+                  <h1 id="WValue"></h1>
+                </div>
+                <div class="sun">
+                  <span>
+                    <h3>Sunrise</h3>
+                    <i class="fa-solid fa-sun"></i>
+                    <p><span id="SRValue"></span></p>
+                  </span>
+                  <span>
+                    <h3>Sunset</h3>
+                    <i class="fa-regular fa-sun"></i>
+                    <p><span id="SSValue"></span></p>
+                  </span>
+                </div>
+                <div class="clouds">
+                  <h3>Clouds</h3>
+                  <i class="fa-solid fa-cloud"></i>
+                  <h1 id="CValue"></h1>
+                </div>
+                <div class="sea_level">
+                  <h3>sea_level</h3>
+                  <i class="fa-solid fa-bacon"></i>
+                  <h1 id="sea_level"></h1>
+                </div>
+                <div class="pressure">
+                  <h3>Pressure</h3>
+                  <i class="fa-solid fa-volcano"></i>
+                  <h1 id="PValue"></h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="About">
+        <h1>ABOUT US</h1>
+        <hr />
+        <div class="season">
+          <div class="summer">
+            <h2>
+              Summer
+              <h3>
+                (March-June)<img src="asset/images/summar-icon.png" alt="" />
+              </h3>
+            </h2>
+            <img id="season-img" src="asset/images/summer.jpg" alt="" />
+            <div class="season-container">
+              <h3>
+                Best Countries For visit in Summer: <br />Switzerland, Japan,
+                Canada
+              </h3>
+              <h4>1. Switzerland (March-June)</h4>
+              <img src="asset/images/Switzerland.jpeg" alt="" />
+              <p>
+                <span>Location</span>: Central Europe <br />
+                <span>Why Visit</span>
+                : Cool temperatures, scenic Alpine villages, snow-capped
+                mountains, and crystal-clear lakes. <br />
+                <span>Top Places</span>
+                : Interlaken, Lucerne, Zermatt, Jungfrau region <br />
+                <span>Ideal For</span>
+                : paragliding, mountain rail journeys, nature lovers
+              </p>
+              <br />
+              <br />
+              <h4>2. Japan (Spring to Early Summer)</h4>
+              <img src="asset/images/Japan.jpg" alt="" />
+              <p>
+                <span>Location</span>: East Asia <br />
+                <span>Why Visit</span>: Cherry blossom season in early summer,
+                cultural heritage, mix of tradition and technology. <br />
+                <span>Top Places</span>: Kyoto, Tokyo, Nara, Mt. Fuji, Hokkaido
+                <br />
+                <span> Ideal For</span>: Temple visits, cuisine, gardens, unique
+                experiences
+              </p>
+              <br />
+              <br />
+              <h4>3. Canada (May - August)</h4>
+              <img src="asset/images/Canada.jpeg" alt="" />
+              <p>
+                <span>Location</span>: North America <br />
+                <span> Why Visit</span>: Warm and mild weather, majestic
+                national parks, waterfalls, wildlife. <br />
+                <span>Top Places</span>: Banff, Vancouver, Quebec City, Niagara
+                Falls <br />
+                <span> Ideal For</span>: Camping, road trips, outdoor activities
+              </p>
+            </div>
+          </div>
+          <div class="rainy">
+            <h2>
+              Rainy/Monsoon
+              <h3>
+                (June-September)
+                <img src="asset/images/rainy-icon.png" alt="" />
+              </h3>
+            </h2>
+            <img id="season-img1" src="asset/images/rainy.jpg" alt="" />
+            <div class="season-container">
+              <h3>
+                Best Countries For visit in Monsoon: <br />Indonesia (Bali),
+                Vietnam, Costa Rica
+              </h3>
+              <h4>1. Bali, Indonesia</h4>
+              <img src="asset/images/Bali, Indonesia.jpg" alt="" />
+              <p>
+                <span>Location</span>: Southeast Asia <br />
+                <span> Why Visit</span>: Though it's the rainy season, Bali
+                often has brief showers and lush greenery. <br />
+                <span>Top Places</span>: Ubud, Uluwatu, Seminyak, Mount Batur
+                <br />
+                <span>Ideal For</span>: Surfing, yoga retreats, rice terraces,
+                Balinese culture
+              </p>
+              <br />
+              <br />
+              <h4>2. Vietnam</h4>
+              <img src="asset/images/Vietnam.avif" alt="" />
+              <p>
+                <span>Location</span>: Southeast Asia <br />
+                <span> Why Visit</span>: The rain brings dramatic beauty to rice
+                paddies and limestone mountains. <br />
+                <span>Top Places</span>:Halong Bay, Hanoi, Sapa, Da Nang <br />
+                <span>Ideal For</span>: Scenic landscapes, budget travel, local
+                cuisine
+              </p>
+              <br />
+              <br />
+              <h4>3. Costa Rica</h4>
+              <img src="asset/images/Costa Rica.jpeg" alt="" />
+              <p>
+                <span>Location</span>: Central America <br />
+                <span> Why Visit</span>: Rainforest thrives during this time,
+                fewer tourists, rich wildlife <br />
+                <span>Top Places</span>: Arenal, Monteverde, Manuel Antonio
+                <br />
+                <span>Ideal For</span>: Eco-tourism, waterfalls, national parks
+              </p>
+            </div>
+          </div>
+          <div class="winter">
+            <h2>
+              Winter
+              <h3>
+                (November-February)
+                <img src="asset/images/winter-icon.png" alt="" />
+              </h3>
+            </h2>
+            <img id="season-img2" src="asset/images/winter.jpg" alt="" />
+            <div class="season-container">
+              <h3>
+                Best Countries For visit in Winter: <br />Norway, New Zealand,
+                Dubai (UAE)
+              </h3>
+              <h4>1. Norway</h4>
+              <img src="asset/images/Norway.avif" alt="" />
+              <p>
+                <span>Location</span>: Northern Europe <br />
+                <span> Why Visit</span>: Northern Lights, Arctic experiences,
+                cozy winter villages <br />
+                <span>Top Places</span>: Tromsø, Lofoten Islands, Oslo <br />
+                <span>Ideal For</span>: Aurora hunting, fjords, snow adventures
+              </p>
+              <br />
+              <br />
+              <h4>2. New Zealand</h4>
+              <img src="asset/images/New Zealand.webp" alt="" />
+              <p>
+                <span>Location</span>: Southern Hemisphere (so summer here
+                during North winter!) <br />
+                <span> Why Visit</span>: Best weather, adventure capital, scenic
+                road trips <br />
+                <span>Top Places</span>: Queenstown, Rotorua, Milford Sound
+                <br />
+                <span>Ideal For</span>: Bungee jumping, skydiving, hiking,
+                photography <br />
+              </p>
+              <br />
+              <br />
+              <h4>3. Dubai, UAE</h4>
+              <img src="asset/images/Dubai, UAE.jpg" alt="" />
+              <p>
+                <span>Location</span>: Middle East <br />
+                <span> Why Visit</span>: Pleasant winter temperatures, luxury
+                shopping, desert safaris <br />
+                <span>Top Places</span>: Burj Khalifa, Palm Jumeirah, Dubai
+                Marina <br />
+                <span>Ideal For</span>: City life, modern architecture, cultural
+                mix
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="top-act">
+        <h1>TOP ATTRACTIONS</h1>
+        <div class="country">
+          <div class="mumbai">
+            <div class="country-img">
+              <img src="asset/images/mumbai.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Mumbai</h2>
+              <p>
+                Tourism in Mumbai (Bombay) is an industry that attracts almost 6
+                million tourists per year, making it the 30th-most visited
+                location worldwide.
+              </p>
+            </div>
+          </div>
+          <div class="mexico">
+            <div class="country-img">
+              <img src="asset/images/Mexico.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Mexico</h2>
+              <p>
+                Mexico is a popular tourist destination known for its diverse
+                attractions, including ancient ruins, vibrant cities, stunning
+                beaches, and rich cultural heritage
+              </p>
+            </div>
+          </div>
+          <div class="london">
+            <div class="country-img">
+              <img src="asset/images/london.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>London</h2>
+              <p>
+                London is a popular tourist destination known for its rich
+                history, diverse culture, and numerous attractions. It's a major
+                global hub for tourism, attracting millions of visitors each
+                year.
+              </p>
+            </div>
+          </div>
+          <div class="china">
+            <div class="country-img">
+              <img src="asset/images/China.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>china</h2>
+              <p>
+                China is a major destination for tourism, boasting a diverse
+                range of attractions from historical sites to natural wonders
+              </p>
+            </div>
+          </div>
+          <div class="bangalore">
+            <div class="country-img">
+              <img src="asset/images/bangalore.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Bangalore</h2>
+              <p>
+                Bangalore tourism offers a blend of high-tech experiences,
+                cultural attractions, and natural beauty, making it a popular
+                destination for travelers.
+              </p>
+            </div>
+          </div>
+          <div class="germany">
+            <div class="country-img">
+              <img src="asset/images/Germany.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Germany</h2>
+              <p>
+                Germany is a popular tourism destination, drawing both domestic
+                and international travelers seeking a mix of cultural,
+                historical, and natural attractions
+              </p>
+            </div>
+          </div>
+          <div class="italy">
+            <div class="country-img">
+              <img src="asset/images/Italy.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Italy</h2>
+              <p>
+                Italy is a popular tourist destination, attracting over 57
+                million international visitors in 2023. It's known for its rich
+                cultural heritage, diverse landscapes, and delicious cuisine.
+              </p>
+            </div>
+          </div>
+          <div class="japan">
+            <div class="country-img">
+              <img src="asset/images/Japan.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Japan</h2>
+              <p>
+                Japan offers a diverse range of tourism experiences, from modern
+                cities like Tokyo and Osaka to traditional landscapes and
+                historical sites.
+              </p>
+            </div>
+          </div>
+          <div class="thailand">
+            <div class="country-img">
+              <img src="asset/images/Thailand.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Thailand</h2>
+              <p>
+                Thailand is a popular tourist destination known for its diverse
+                attractions, including stunning beaches, vibrant cities, rich
+                culture, and delicious cuisine.
+              </p>
+            </div>
+          </div>
+          <div class="turkey">
+            <div class="country-img">
+              <img src="asset/images/Turkey.jpg" alt="" />
+            </div>
+            <div class="country-info">
+              <h2>Turkey</h2>
+              <p>
+                Turkey is a popular tourist destination known for its rich
+                history, diverse culture, and stunning natural landscapes. It's
+                a major player in the global tourism industry, attracting
+                millions of visitors annually
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="ContactUs">
+        <div class="contact">
+          <div class="contact-image">
+            <img src="asset/images/contact.jpg" alt="" />
+          </div>
+          <div class="overlay1"></div>
+          <div class="contact-container">
+            <h1>get in touch</h1>
+            <div class="contact-info">
+              <div class="address">
+                <h2><i class="fa-solid fa-location-dot"></i>Address</h2>
+                <p>
+                  BlueSky Weather Services 1234 <br />Nimbus Lane Cloud City, CA
+                  90210 USA
+                </p>
+              </div>
+              <div class="phone">
+                <h2><i class="fa-solid fa-phone"></i>Phone</h2>
+                <p>
+                  Customer Support: (800) 555-0198 <br />
+                  Emergency Weather Line: (800) 555-0135
+                </p>
+              </div>
+              <div class="email">
+                <h2><i class="fa-solid fa-envelope"></i>Email</h2>
+                <p>
+                  General Inquiries: info@blueskyweather.fake <br />
+                  Support: support@blueskyweather.fake
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-main">
+            <div class="message">
+              <h1>Message Us</h1>
+              <p>
+                We’re always here to listen. Whether you have a question,
+                feedback, or need support, feel free to send us a message
+                anytime. Our team is ready to help and will get back to you as
+                soon as possible. Your thoughts matter to us, and we look
+                forward to connecting with you!
+              </p>
+            </div>
+            <div class="form">
+              <form action="" method="GET">
+                <fieldset class="Feedback Form">
+                  <legend>Contact Form</legend>
+                  <div>
+                    <label for="name">Name:</label>
+                    <input type="text" name="name" id="name" />
+                  </div>
+                  <div>
+                    <label for="email">Email:</label>
+                    <input type="email" name="email" id="email" />
+                  </div>
+                  <div>
+                    <label for="Message">Message:</label>
+                    <textarea
+                      name="Message"
+                      id="Message"
+                      cols="40"
+                      rows="20"
+                    ></textarea>
+                  </div>
+                  <div>
+                    <label for="Phoneno">Phone No:</label>
+                    <input type="tel" name="" id="" />
+                  </div>
+                  <div class="button">
+                    <input type="button" value="Submit" />
+                    <input type="reset" value="Reset" />
+                  </div>
+                </fieldset>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-main">
+          <div>
+            <h4>Weather2Travel</h4>
+          </div>
+          <div class="footer-logo">
+            <img src="asset/images/js_logo.png" alt="footer_logo" />
+          </div>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="#Home">Home</a></li>
+            <li><a href="#Weather">Weather</a></li>
+            <li><a href="#About">About</a></li>
+            <li><a href="#ContactUs">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact Me</h4>
+          <ul>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <a href="info@blueskyweather.fake "> info@blueskyweather.fake </a>
+            </li>
+            <li>
+              <a href=" support@blueskyweather.fake">
+                support@blueskyweather.fake</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 Weather2Travel. All rights reserved.
+      </div>
+    </footer>
+    <script>
+      let seasonimg = document.getElementById("season-img");
+      seasonimg.addEventListener("mouseover", function () {
+        seasonimg.setAttribute("src", "asset/images/summer-gif.gif");
+        seasonimg.style.width = "400px";
+        seasonimg.style.height = "400px";
+      });
+      let seasonimg6 = document.getElementById("season-img");
+      seasonimg6.addEventListener("dblclick", function () {
+        seasonimg6.setAttribute("src", "asset/images/3309.jpg");
+        seasonimg6.style.width = "400px";
+        seasonimg6.style.height = "400px";
+      });
+
+      let seasonimg3 = document.getElementById("season-img");
+      seasonimg3.addEventListener("click", function () {
+        seasonimg3.setAttribute("src", "asset/images/summer5.jpg");
+        seasonimg3.style.width = "400px";
+        seasonimg3.style.height = "400px";
+      });
+
+      let seasonimg1 = document.getElementById("season-img1");
+      seasonimg1.addEventListener("mouseover", function () {
+        seasonimg1.setAttribute("src", "asset/images/rainy-gif.gif");
+        seasonimg1.style.width = "400px";
+        seasonimg1.style.height = "400px";
+      });
+
+      let seasonimg4 = document.getElementById("season-img1");
+      seasonimg4.addEventListener("click", function () {
+        seasonimg4.setAttribute("src", "asset/images/rainy5.jpg");
+        seasonimg4.style.width = "400px";
+        seasonimg4.style.height = "400px";
+      });
+
+      let seasonimg2 = document.getElementById("season-img2");
+      seasonimg2.addEventListener("mouseover", function () {
+        seasonimg2.setAttribute("src", "asset/images/winter-gif.gif");
+        seasonimg2.style.width = "400px";
+        seasonimg2.style.height = "400px";
+      });
+      let seasonimg5 = document.getElementById("season-img2");
+      seasonimg5.addEventListener("click", function () {
+        seasonimg5.setAttribute("src", "asset/images/winter5.jpg");
+        seasonimg5.style.width = "400px";
+        seasonimg5.style.height = "400px";
+      });
+      let userlocation = document.getElementById("userlocation");
+      let converter = document.getElementById("converter");
+      let weathericons = document.querySelector(".weather-icons");
+      let temperature = document.querySelector(".temperature");
+      let feelslike = document.querySelector(".feelslike");
+      let description = document.querySelector(".description");
+      let city = document.querySelector(".city");
+
+      let HValue = document.getElementById("HValue");
+      let WValue = document.getElementById("WValue");
+      let SRValue = document.getElementById("SRValue");
+      let SSValue = document.getElementById("SSValue");
+      let CValue = document.getElementById("CValue");
+      let sea_level = document.getElementById("sea_level");
+      let PValue = document.getElementById("PValue");
+
+      WEATHER_API_ENDPOINT = `https://api.openweathermap.org/data/2.5/weather?&appid=7706b50a9e4d9624f1a10b32c31bdf20&units=metric&q=`;
+
+      const requestOptions = {
+        method: "GET",
+        redirect: "follow",
+      };
+      function Finduserlocation() {
+        fetch(WEATHER_API_ENDPOINT + userlocation.value)
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.cod != "" && data.cod != 200) {
+              alert(data.message);
+              return;
+            }
+            console.log(data);
+            weathericons.style.background = `url(https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png)`;
+            city.innerHTML = data.name + " ," + data.sys.country;
+            temperature.innerHTML = data.main.temp + "<span>°</span>";
+            feelslike.innerHTML = "Feels like : " + data.main.feels_like;
+            description.innerHTML =
+              `<i class="fa-brands fa-cloudversify"></i>` +
+              data.weather[0].description;
+            HValue.innerHTML =
+              Math.round(data.main.humidity) + "<span>%</span>";
+            WValue.innerHTML = Math.round(data.wind.speed) + "<span>m/s</span>";
+            SRValue.innerHTML = data.sys.sunrise;
+            SSValue.innerHTML = data.sys.sunset;
+            CValue.innerHTML = data.clouds.all + "<span>%</span>";
+            sea_level.innerHTML =
+              Math.round(data.main.sea_level) + "<span></span>";
+            PValue.innerHTML = data.main.pressure + "<span>hPa</span>";
+          });
+      }
+    </script>
+  </body>
+</html>
